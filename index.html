@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gia sư Bình dân số & Lá chắn chống lừa đảo tức thì</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #f0f6ff;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    @keyframes pulseMic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.65); transform: scale(1); }
+      50% { box-shadow: 0 0 0 22px rgba(220, 38, 38, 0); transform: scale(1.04); }
+    }
+    .mic-listening {
+      background-color: #dc2626 !important;
+      animation: pulseMic 1.4s infinite;
+    }
+    .tab-active {
+      background-color: #0b4f9c;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(11, 79, 156, 0.3);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-sky-700 text-white py-6 px-4 shadow-lg">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-block bg-yellow-400 text-blue-950 font-extrabold text-sm md:text-base px-4 py-1 rounded-full mb-2">
+        BÌNH DÂN HỌC VỤ SỐ 360° • TRƯỜNG TIỂU HỌC CÂY GÁO B
+      </div>
+      <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">
+        🤖 GIA SƯ BÌNH DÂN SỐ
+      </h1>
+      <p class="mt-2 text-blue-100 text-lg md:text-xl font-medium">
+        Trợ lý giọng nói tiếng Việt cỡ chữ lớn &amp; Lá chắn chống lừa đảo tức thì
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- Điều hướng 2 chế độ -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white p-2 rounded-2xl shadow-md">
+      <button type="button" id="btnTabVoice" onclick="switchTab('voice')"
+        class="tab-active py-4 px-5 rounded-xl font-extrabold text-lg md:text-xl transition flex items-center justify-center gap-2">
+        🎙️ <span>Hỏi đáp bằng Giọng nói</span>
+      </button>
+      <button type="button" id="btnTabScam" onclick="switchTab('scam')"
+        class="py-4 px-5 rounded-xl font-extrabold text-lg md:text-xl text-slate-800 hover:bg-blue-50 transition flex items-center justify-center gap-2">
+        🛡️ <span>Kiểm tra Lừa đảo (3 giây)</span>
+      </button>
+    </div>
+
+    <!-- PHẦN 1: GIA SƯ GIỌNG NÓI -->
+    <section id="sectionVoice" class="bg-white rounded-3xl shadow-xl border-2 border-blue-200 p-6 md:p-8 space-y-6">
+      <div class="text-center space-y-3">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-blue-900">
+          Bấm nút Micro bên dưới để hỏi
+        </h2>
+        <p class="text-slate-700 text-lg">
+          Cô/bác chỉ cần nói chậm rãi, ví dụ: <em>“Cách cài VNeID”</em>, <em>“Cách gọi Zalo”</em>, <em>“Cách đóng học phí”</em>...
+        </p>
+
+        <!-- Nút Micro lớn -->
+        <div class="pt-2 flex flex-col items-center gap-3">
+          <button type="button" id="btnMic" onclick="toggleVoice()"
+            class="w-36 h-36 md:w-40 md:h-40 rounded-full bg-blue-700 hover:bg-blue-800 text-white shadow-2xl flex flex-col items-center justify-center gap-1 transition focus:outline-none">
+            <span class="text-5xl">🎙️</span>
+            <span id="micLabel" class="font-extrabold text-base md:text-lg">BẤM ĐỂ NÓI</span>
+          </button>
+          <p id="voiceStatus" class="text-base md:text-lg font-semibold text-blue-800">
+            Sẵn sàng lắng nghe tiếng Việt...
+          </p>
+        </div>
+      </div>
+
+      <!-- Ô gõ câu hỏi dự phòng -->
+      <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-200">
+        <input id="manualQuestion" type="text"
+          placeholder="Hoặc gõ câu hỏi tại đây..."
+          class="flex-1 border-2 border-slate-300 focus:border-blue-700 rounded-2xl px-4 py-3.5 text-lg outline-none" />
+        <button type="button" onclick="handleManualQuestion()"
+          class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3.5 rounded-2xl text-lg shadow transition">
+          Hỏi ngay
+        </button>
+      </div>
+
+      <!-- Câu hỏi mẫu nhanh -->
+      <div class="space-y-2">
+        <div class="text-base font-bold text-slate-600">👉 Hoặc bấm nhanh câu hỏi thường gặp:</div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="askPreset('Cách cài VNeID')"
+            class="bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-bold px-4 py-2.5 rounded-xl text-base">
+            Cách cài VNeID
+          </button>
+          <button type="button" onclick="askPreset('Cách gọi video Zalo')"
+            class="bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-bold px-4 py-2.5 rounded-xl text-base">
+            Cách gọi video Zalo
+          </button>
+          <button type="button" onclick="askPreset('Cách đóng học phí')"
+            class="bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-bold px-4 py-2.5 rounded-xl text-base">
+            Cách đóng học phí
+          </button>
+          <button type="button" onclick="askPreset('Cách nộp hồ sơ dịch vụ công')"
+            class="bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-bold px-4 py-2.5 rounded-xl text-base">
+            Nộp dịch vụ công
+          </button>
+          <button type="button" onclick="askPreset('Cách đặt lịch khám bệnh')"
+            class="bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-bold px-4 py-2.5 rounded-xl text-base">
+            Đặt lịch khám bệnh
+          </button>
+          <button type="button" onclick="askPreset('Chỉnh chữ to trên điện thoại')"
+            class="bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-bold px-4 py-2.5 rounded-xl text-base">
+            Chỉnh chữ to
+          </button>
+        </div>
+      </div>
+
+      <!-- Khu vực hiển thị câu trả lời -->
+      <div id="answerBox" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-5 space-y-4">
+        <div class="text-base font-bold text-slate-600">
+          ❓ Câu hỏi: <span id="userAskedText" class="text-slate-900"></span>
+        </div>
+        <div id="aiAnswerText" class="text-xl md:text-2xl leading-relaxed font-semibold text-slate-900"></div>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button type="button" onclick="speakAnswer()"
+            class="bg-blue-700 hover:bg-blue-800 text-white font-extrabold px-5 py-3 rounded-xl text-base shadow">
+            🔊 Nghe lại hướng dẫn
+          </button>
+          <button type="button" onclick="stopSpeaking()"
+            class="bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold px-5 py-3 rounded-xl text-base">
+            ⏹️ Dừng đọc
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 2: LÁ CHẮN CHỐNG LỪA ĐẢO TỨC THÌ -->
+    <section id="sectionScam" class="hidden bg-white rounded-3xl shadow-xl border-2 border-red-200 p-6 md:p-8 space-y-6">
+      <div class="bg-red-50 border-l-4 border-red-600 p-4 rounded-r-2xl">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-red-800">
+          🛡️ Kiểm tra tin nhắn &amp; đường link lạ trong 3 giây
+        </h2>
+        <p class="text-slate-800 text-lg mt-1">
+          Nếu nhận được tin nhắn hoặc đường link nghi ngờ lừa đảo, cô/bác hãy dán vào ô bên dưới rồi bấm <strong>KIỂM TRA NGAY</strong>.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <label for="scamInput" class="block text-xl font-extrabold text-slate-800">
+          Dán tin nhắn hoặc đường link nghi ngờ:
+        </label>
+        <textarea id="scamInput" rows="4"
+          placeholder="Ví dụ: Chúc mừng bạn trúng thưởng 50 triệu, bấm vào link http://bit.ly/nhan-qua để nhận tiền..."
+          class="w-full border-2 border-slate-300 focus:border-red-600 rounded-2xl p-4 text-lg md:text-xl outline-none"></textarea>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="fillDemoScam('danger')"
+            class="bg-red-50 hover:bg-red-100 text-red-800 border border-red-200 font-bold px-3.5 py-2 rounded-xl text-sm md:text-base">
+            Thử mẫu tin nhắn lừa đảo
+          </button>
+          <button type="button" onclick="fillDemoScam('safe')"
+            class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold px-3.5 py-2 rounded-xl text-sm md:text-base">
+            Thử mẫu tin nhắn an toàn
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button type="button" onclick="checkScam()"
+          class="flex-1 bg-red-700 hover:bg-red-800 text-white font-extrabold py-4 px-6 rounded-2xl text-xl shadow-lg transition">
+          🔍 KIỂM TRA NGAY (3 GIÂY)
+        </button>
+        <button type="button" onclick="clearScam()"
+          class="bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold py-4 px-6 rounded-2xl text-lg">
+          Xóa
+        </button>
+      </div>
+
+      <!-- Tiến trình quét 3 giây -->
+      <div id="scanProgress" class="hidden bg-blue-50 border-2 border-blue-300 rounded-2xl p-5 text-center space-y-3">
+        <div class="text-xl font-extrabold text-blue-900" id="scanCountdownText">
+          Đang kiểm tra dấu hiệu lừa đảo... (3 giây)
+        </div>
+        <div class="w-full h-4 bg-blue-200 rounded-full overflow-hidden">
+          <div id="scanBar" class="h-full bg-blue-700 transition-all duration-1000" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- Kết quả kiểm tra -->
+      <div id="scamResult" class="hidden rounded-2xl p-6 space-y-4 border-4">
+        <div id="scamBadge" class="text-2xl md:text-3xl font-extrabold"></div>
+        <div id="scamSummary" class="text-xl font-semibold leading-relaxed"></div>
+        <ul id="scamReasons" class="list-disc pl-6 space-y-2 text-lg font-medium"></ul>
+        <div id="scamAdvice" class="p-4 rounded-xl bg-white/80 text-lg font-bold"></div>
+        <button type="button" onclick="speakScamResult()"
+          class="bg-blue-800 hover:bg-blue-900 text-white font-extrabold px-5 py-3 rounded-xl text-base shadow">
+          🔊 Đọc lại cảnh báo
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let currentAnswerText = "";
+    let currentScamSpeech = "";
+    let recognition = null;
+    let isListening = false;
+
+    function switchTab(tab) {
+      stopSpeaking();
+      const voiceSec = document.getElementById("sectionVoice");
+      const scamSec = document.getElementById("sectionScam");
+      const btnVoice = document.getElementById("btnTabVoice");
+      const btnScam = document.getElementById("btnTabScam");
+
+      if (tab === "voice") {
+        voiceSec.classList.remove("hidden");
+        scamSec.classList.add("hidden");
+        btnVoice.classList.add("tab-active");
+        btnVoice.classList.remove("text-slate-800");
+        btnScam.classList.remove("tab-active");
+        btnScam.classList.add("text-slate-800");
+      } else {
+        scamSec.classList.remove("hidden");
+        voiceSec.classList.add("hidden");
+        btnScam.classList.add("tab-active");
+        btnScam.classList.remove("text-slate-800");
+        btnVoice.classList.remove("tab-active");
+        btnVoice.classList.add("text-slate-800");
+      }
+    }
+
+    // Tổng hợp giọng đọc tiếng Việt
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "vi-VN";
+      utter.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const viVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("vi"));
+      if (viVoice) utter.voice = viVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeaking() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function speakAnswer() {
+      if (currentAnswerText) speakText(currentAnswerText);
+    }
+
+    function speakScamResult() {
+      if (currentScamSpeech) speakText(currentScamSpeech);
+    }
+
+    // Nhận diện giọng nói tiếng Việt (Web Speech API)
+    function toggleVoice() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const status = document.getElementById("voiceStatus");
+      const btnMic = document.getElementById("btnMic");
+      const micLabel = document.getElementById("micLabel");
+
+      if (!SpeechRecognition) {
+        status.textContent = "Trình duyệt này chưa hỗ trợ Micro. Cô/bác hãy dùng Google Chrome trên điện thoại hoặc gõ câu hỏi bên dưới nhé.";
+        return;
+      }
+
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = "vi-VN";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        isListening = true;
+        btnMic.classList.add("mic-listening");
+        micLabel.textContent = "ĐANG NGHE...";
+        status.textContent = "Cô/bác hãy nói câu hỏi vào điện thoại...";
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        status.textContent = "Đã nghe xong câu hỏi!";
+        answerQuestion(transcript);
+      };
+
+      recognition.onerror = () => {
+        status.textContent = "Không nghe rõ hoặc chưa cấp quyền Micro. Cô/bác thử bấm lại hoặc dùng câu hỏi mẫu bên dưới nhé.";
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        btnMic.classList.remove("mic-listening");
+        micLabel.textContent = "BẤM ĐỂ NÓI";
+      };
+
+      recognition.start();
+    }
+
+    function handleManualQuestion() {
+      const input = document.getElementById("manualQuestion");
+      const q = input.value.trim();
+      if (!q) {
+        alert("Cô/bác hãy nhập câu hỏi trước khi bấm Hỏi ngay nhé!");
+        input.focus();
+        return;
+      }
+      answerQuestion(q);
+      input.value = "";
+    }
+
+    function askPreset(q) {
+      answerQuestion(q);
+    }
+
+    function generateGuideAnswer(raw) {
+      const q = raw.toLowerCase();
+
+      if (q.includes("vneid") || q.includes("định danh")) {
+        return "Để cài VNeID: Bước 1, mở CH Play hoặc App Store. Bước 2, tìm ứng dụng VNeID của Bộ Công an và bấm Cài đặt. Bước 3, mở ứng dụng, nhập số căn cước công dân và số điện thoại chính chủ để đăng ký. Tuyệt đối không cài qua đường link người lạ gửi qua Zalo.";
+      }
+      if (q.includes("zalo") || q.includes("gọi")) {
+        return "Để gọi video trên Zalo: Bước 1, mở ứng dụng Zalo. Bước 2, bấm vào tên con hoặc người thân cần gọi. Bước 3, nhìn lên góc trên bên phải màn hình, bấm biểu tượng hình máy quay phim để bắt đầu gọi video.";
+      }
+      if (q.includes("học phí") || q.includes("ngân hàng") || q.includes("tiền")) {
+        return "Để đóng học phí qua ngân hàng: Bước 1, mở ứng dụng ngân hàng của cô bác. Bước 2, chọn mục Thanh toán hóa đơn, sau đó chọn Học phí. Bước 3, chọn Trường Tiểu học Cây Gáo B, nhập tên học sinh hoặc mã học sinh. Bước 4, kiểm tra thật kỹ họ tên con và số tiền rồi mới bấm xác nhận.";
+      }
+      if (q.includes("dịch vụ công") || q.includes("hồ sơ") || q.includes("thủ tục")) {
+        return "Để nộp hồ sơ dịch vụ công: Bước 1, vào Cổng Dịch vụ công Quốc gia hoặc ứng dụng VNeID. Bước 2, đăng nhập bằng tài khoản định danh. Bước 3, chọn đúng thủ tục cần làm, điền đầy đủ họ tên, số căn cước, chụp rõ giấy tờ đính kèm và bấm Gửi hồ sơ.";
+      }
+      if (q.includes("khám bệnh") || q.includes("bệnh viện") || q.includes("sức khỏe")) {
+        return "Để đặt lịch khám bệnh trên VNeID: Bước 1, mở VNeID và chọn mục Hồ sơ sức khỏe. Bước 2, chọn Sổ sức khỏe điện tử hoặc Đăng ký khám chữa bệnh. Bước 3, chọn bệnh viện, ngày giờ khám phù hợp rồi bấm Xác nhận.";
+      }
+      if (q.includes("chữ to") || q.includes("cỡ chữ") || q.includes("nhỏ quá")) {
+        return "Để chỉnh chữ to trên điện thoại: Bước 1, mở mục Cài đặt hình bánh răng. Bước 2, chọn Màn hình hoặc Màn hình và độ sáng. Bước 3, tìm mục Cỡ chữ hoặc Kiểu chữ, kéo thanh trượt sang phải cho đến khi dễ đọc.";
+      }
+      if (q.includes("wifi") || q.includes("mạng") || q.includes("internet")) {
+        return "Để bật Wi-Fi trên điện thoại: Cô bác vuốt từ mép trên màn hình xuống dưới, bấm vào biểu tượng hình cánh quạt Wi-Fi cho sáng lên, sau đó chọn tên mạng của nhà mình và nhập mật khẩu nếu cần.";
+      }
+      if (q.includes("lừa đảo") || q.includes("link lạ") || q.includes("tin nhắn")) {
+        return "Khi nghi ngờ tin nhắn hoặc đường link lừa đảo, cô bác tuyệt đối không bấm vào link, không cung cấp mã OTP và không chuyển tiền. Hãy chuyển sang mục Kiểm tra Lừa đảo ở phía trên để AI kiểm tra giúp trong 3 giây.";
+      }
+      return "Cảm ơn cô bác đã hỏi về: " + raw + ". Hiện tại cô bác có thể hỏi tôi về cách cài VNeID, gọi Zalo, đóng học phí, nộp dịch vụ công, đặt lịch khám bệnh, chỉnh chữ to hoặc bật Wi-Fi. Nếu cần kiểm tra tin nhắn lạ, hãy bấm sang nút Kiểm tra Lừa đảo nhé!";
+    }
+
+    function answerQuestion(questionText) {
+      const answer = generateGuideAnswer(questionText);
+      currentAnswerText = answer;
+      document.getElementById("userAskedText").textContent = questionText;
+      document.getElementById("aiAnswerText").textContent = answer;
+      document.getElementById("answerBox").classList.remove("hidden");
+      speakText(answer);
+    }
+
+    function fillDemoScam(type) {
+      const box = document.getElementById("scamInput");
+      if (type === "danger") {
+        box.value = "THÔNG BÁO KHẨN: Tài khoản ngân hàng của bạn sắp bị khóa. Vui lòng bấm vào link http://bit.ly/xac-minh-nhanh và cung cấp mã OTP để mở khóa ngay trong 2 giờ!";
+      } else {
+        box.value = "Kính mời quý phụ huynh lớp 4.4 Trường Tiểu học Cây Gáo B tham dự buổi họp phụ huynh cuối học kỳ vào sáng Chủ nhật lúc 7 giờ 30 tại phòng học.";
+      }
+    }
+
+    function clearScam() {
+      stopSpeaking();
+      document.getElementById("scamInput").value = "";
+      document.getElementById("scamResult").classList.add("hidden");
+      document.getElementById("scanProgress").classList.add("hidden");
+    }
+
+    function checkScam() {
+      const text = document.getElementById("scamInput").value.trim();
+      if (!text) {
+        alert("Cô/bác hãy dán tin nhắn hoặc đường link nghi ngờ vào ô trống trước nhé!");
+        document.getElementById("scamInput").focus();
+        return;
+      }
+
+      stopSpeaking();
+      const resultBox = document.getElementById("scamResult");
+      const progressBox = document.getElementById("scanProgress");
+      const scanText = document.getElementById("scanCountdownText");
+      const scanBar = document.getElementById("scanBar");
+
+      resultBox.classList.add("hidden");
+      progressBox.classList.remove("hidden");
+      scanBar.style.width = "15%";
+      scanText.textContent = "Đang kiểm tra dấu hiệu lừa đảo... (3 giây)";
+
+      setTimeout(() => {
+        scanBar.style.width = "55%";
+        scanText.textContent = "Đang rà soát đường link & từ khóa nguy hiểm... (2 giây)";
+      }, 1000);
+
+      setTimeout(() => {
+        scanBar.style.width = "100%";
+        scanText.textContent = "Đang tổng hợp cảnh báo an toàn... (1 giây)";
+      }, 2000);
+
+      setTimeout(() => {
+        progressBox.classList.add("hidden");
+        renderScamResult(text);
+      }, 3000);
+    }
+
+    function renderScamResult(rawText) {
+      const lower = rawText.toLowerCase();
+      const reasons = [];
+      let score = 0;
+
+      const highRiskKeywords = [
+        { k: "otp", msg: "Có yêu cầu cung cấp mã OTP (ngân hàng và công an không bao giờ hỏi mã OTP)." },
+        { k: "trúng thưởng", msg: "Dấu hiệu dụ dỗ trúng thưởng/tặng quà giá trị cao." },
+        { k: "bị khóa", msg: "Dùng chiêu hù dọa tài khoản sắp bị khóa để ép làm theo nhanh." },
+        { k: "chuyển tiền", msg: "Có yêu cầu chuyển tiền xác minh hoặc đặt cọc." },
+        { k: "công an", msg: "Đề cập đến cơ quan công an — cần cảnh giác cao với giả mạo qua tin nhắn/cuộc gọi." },
+        { k: "viện kiểm sát", msg: "Đề cập đến cơ quan tư pháp để đe dọa người nghe." },
+        { k: "việc nhẹ lương cao", msg: "Dấu hiệu lừa đảo tuyển cộng tác viên online." },
+        { k: "tài khoản ngân hàng", msg: "Nội dung liên quan trực tiếp đến tài khoản ngân hàng." }
+      ];
+
+      highRiskKeywords.forEach(item => {
+        if (lower.includes(item.k)) {
+          score += 2;
+          reasons.push(item.msg);
+        }
+      });
+
+      const suspiciousLinks = ["bit.ly", "tinyurl", ".xyz", ".top", ".click", ".vip", ".info", "http://"];
+      suspiciousLinks.forEach(dom => {
+        if (lower.includes(dom)) {
+          score += 3;
+          reasons.push("Phát hiện đường link rút gọn hoặc tên miền lạ/không an toàn (" + dom + ").");
+        }
+      });
+
+      if (lower.includes("khẩn") || lower.includes("ngay lập tức") || lower.includes("trong 2 giờ") || lower.includes("trong 24 giờ")) {
+        score += 1;
+        reasons.push("Thúc giục hành động gấp gáp để người nhận không kịp kiểm chứng.");
+      }
+
+      const box = document.getElementById("scamResult");
+      const badge = document.getElementById("scamBadge");
+      const summary = document.getElementById("scamSummary");
+      const reasonsEl = document.getElementById("scamReasons");
+      const advice = document.getElementById("scamAdvice");
+
+      reasonsEl.innerHTML = "";
+
+      if (score >= 4) {
+        box.className = "rounded-2xl p-6 space-y-4 border-4 bg-red-100 border-red-600 text-red-950";
+        badge.textContent = "🚨 NGUY HIỂM: NGUY CƠ LỪA ĐẢO RẤT CAO!";
+        summary.textContent = "AI phát hiện nhiều dấu hiệu bất thường giống các kịch bản lừa đảo phổ biến.";
+        advice.textContent = "Khuyến nghị: TUYỆT ĐỐI KHÔNG bấm vào đường link, KHÔNG gửi mã OTP, KHÔNG chuyển tiền. Hãy xóa tin nhắn hoặc hỏi ngay người thân/giáo viên.";
+        currentScamSpeech = "Cảnh báo nguy hiểm! Tin nhắn này có nguy cơ lừa đảo rất cao. Cô bác tuyệt đối không bấm vào đường link, không gửi mã OTP và không chuyển tiền.";
+      } else if (score >= 2) {
+        box.className = "rounded-2xl p-6 space-y-4 border-4 bg-amber-100 border-amber-500 text-amber-950";
+        badge.textContent = "⚠️ CẦN CẢNH GIÁC!";
+        summary.textContent = "Nội dung có một số điểm đáng lưu ý, cần kiểm tra lại trước khi tin tưởng.";
+        advice.textContent = "Khuyến nghị: Chưa bấm vào link lạ. Hãy gọi điện trực tiếp cho người gửi hoặc cơ quan chính thức để xác nhận.";
+        currentScamSpeech = "Cần cảnh giác! Nội dung này có một số điểm đáng ngờ. Cô bác hãy gọi điện trực tiếp để xác nhận trước khi làm theo.";
+      } else {
+        box.className = "rounded-2xl p-6 space-y-4 border-4 bg-emerald-100 border-emerald-600 text-emerald-950";
+        badge.textContent = "✅ TẠM THỜI CHƯA THẤY DẤU HIỆU LỪA ĐẢO RÕ RÀNG";
+        summary.textContent = "Không phát hiện đường link độc hại hay từ khóa dụ dỗ/đe dọa phổ biến trong nội dung này.";
+        reasons.push("Không chứa đường link rút gọn hoặc tên miền lạ.");
+        reasons.push("Không có yêu cầu cung cấp mã OTP hay chuyển tiền gấp.");
+        advice.textContent = "Lưu ý: Vẫn nên kiểm tra kỹ số điện thoại hoặc tên người gửi nếu thấy bất thường.";
+        currentScamSpeech = "Tạm thời chưa thấy dấu hiệu lừa đảo rõ ràng trong nội dung này. Tuy nhiên cô bác vẫn nên kiểm tra kỹ người gửi nhé.";
+      }
+
+      reasons.forEach(r => {
+        const li = document.createElement("li");
+        li.textContent = r;
+        reasonsEl.appendChild(li);
+      });
+
+      box.classList.remove("hidden");
+      speakText(currentScamSpeech);
+    }
+  </script>
+</body>
+</html>
